@@ -2,6 +2,6 @@
 venv/
 
 # don't push audio files
-samples/clean_audio.wav
-samples/filtered_audio.wav
-samples/noisy_audio.wav
+samples/clean-audio.wav
+samples/filtered-audio.wav
+samples/noisy-audio.wav

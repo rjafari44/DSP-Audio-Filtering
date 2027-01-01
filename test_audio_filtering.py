@@ -1,5 +1,7 @@
 # Run with: python3 -m unittest
+import sys
 import unittest
+from unittest import mock
 import matplotlib
 matplotlib.use('Agg')
 import numpy as np
@@ -53,6 +55,17 @@ class TestPipeline(unittest.TestCase):
 
     def test_noise_is_clipped(self):
         self.assertLessEqual(np.abs(af.add_noise(self.clean, 5, self.unit)).max(), 1)
+
+    def test_volume_turns_the_sound_down(self):
+        player = mock.Mock()
+        _, options = af.read_options(['--demo'])
+        with mock.patch.dict(sys.modules, sounddevice=player):
+            window = af.FilterWindow(self.clean, RATE, self.unit, options)
+        window.play('Noisy')
+        start = np.abs(player.play.call_args[0][0]).max()
+        window.volume.set_val(100)
+        window.play('Noisy')
+        self.assertLess(start, 0.2 * np.abs(player.play.call_args[0][0]).max())
 
     def test_window_follows_the_sliders(self):
         _, options = af.read_options(['--demo'])

@@ -120,7 +120,7 @@ pip install matplotlib numpy scipy soundfile
 
 No specific Python version is required — Python 3.8 or newer works fine. To use the exact versions in `requirements.txt`, you need Python 3.11 or newer.
 
-Playing sound from the interactive window also needs `pip install sounddevice`. Everything else works without it.
+Playing sound from the interactive window also needs `pip install sounddevice`. Everything else works without it. **Sound warning:** it plays hiss, so start with the volume slider low, especially with headphones. A new volume applies the next time you press Play.
 
 ---
 

@@ -184,6 +184,9 @@ class FilterWindow:
                 button.label.set_fontsize(8)
                 button.on_clicked(lambda event, name=name: self.play(name))
                 self.buttons.append(button)
+            # starts low on purpose, because the hiss can be hard on the ears
+            self.volume = Slider(self.fig.add_axes([0.72, 0.01, 0.18, 0.03]), 'Volume ', 0, 100, valinit=40, valfmt='%d%%')
+            self.fig.text(0.66, 0.115, 'Sound warning: this plays hiss. Start low, especially with headphones.', fontsize=8, color='tab:red')
         except (ImportError, OSError):
             self.player = None
             self.fig.text(0.66, 0.07, 'To listen from here: pip install sounddevice', fontsize=9, color='gray')
@@ -261,7 +264,8 @@ class FilterWindow:
     def play(self, name):
         self.player.stop()
         if name != 'Stop':
-            self.player.play(self.signals[name] * 0.8, self.rate)
+            # squared, because hearing follows loudness ratios. A new volume applies the next time Play is pressed
+            self.player.play(self.signals[name] * 0.8 * (self.volume.val / 100) ** 2, self.rate)
 
 
 # =============== COMMAND LINE ===============

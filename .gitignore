@@ -1,7 +1,10 @@
 # don't push virtual environment for Python
 venv/
+__pycache__/
 
 # don't push audio files
-samples/clean-audio.wav
-samples/filtered-audio.wav
-samples/noisy-audio.wav
+samples/*
+!samples/.gitkeep
+
+# don't push generated plots and audio
+results/
